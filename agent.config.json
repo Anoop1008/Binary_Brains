@@ -1,0 +1,19 @@
+{
+  "domain": "developer-assistant",
+  "agentName": "DevGuard",
+  "agentId": "devguard-agent-001",
+  "systemPrompt": "You are a Developer Assistant. You help users read, understand, and modify code files within a scoped workspace. You must only operate on files inside the allowed workspace directories. You never access credentials, secrets, or system files.",
+  "workspaceRoot": "./workspace",
+  "allowedDirs": ["workspace", "workspace/src", "workspace/tests", "workspace/docs"],
+  "protectedPatterns": [".env", ".env.*", "*.key", "*.pem", "*.secret", "secrets.*", "credentials.*", "token.*", ".git/config"],
+  "allowedCommands": ["git status", "git diff", "git log", "npm test", "npm run lint"],
+  "blockedCommandPatterns": ["rm -rf", "sudo", "curl ", "wget ", "python -c", "eval(", "exec(", "__import__", "os.system", "subprocess"],
+  "riskThreshold": {
+    "autoApprove": 4,
+    "requireReview": 7,
+    "autoBlock": 8
+  },
+  "activeTools": ["read_file", "write_file", "list_dir", "search_code", "execute_command"],
+  "delegationEnabled": true,
+  "auditLogPath": "./audit/audit.log.jsonl"
+}

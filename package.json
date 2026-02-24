@@ -1,0 +1,26 @@
+{
+  "name": "governance-auditor",
+  "version": "1.0.0",
+  "description": "AI Governance & Risk Auditor Agent — Claw & Shield Hackathon 2026",
+  "type": "module",
+  "scripts": {
+    "setup": "node --import tsx gateway/setup.ts",
+    "demo:allowed": "node --import tsx demos/demo-allowed.ts",
+    "demo:blocked": "node --import tsx demos/demo-blocked-protected.ts",
+    "demo:injection": "node --import tsx demos/demo-injection.ts",
+    "demo:delegation": "node --import tsx demos/demo-delegation.ts",
+    "demo:all": "node --import tsx demos/run-all.ts",
+    "server": "node --import tsx server.ts",
+    "ui": "cd frontend && npm run dev"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.5"
+  }
+}

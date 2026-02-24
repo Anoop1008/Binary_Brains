@@ -1,0 +1,33 @@
+{
+  "id": "devguard-governance",
+  "name": "DevGuard Governance Auditor",
+  "version": "1.0.0",
+  "description": "AI Governance & Risk Auditor plugin for OpenClaw. Enforces intent classification, risk scoring, injection detection, and policy validation before every tool call. Built for the Claw & Shield Hackathon at IIT Delhi.",
+  "entry": "./index.js",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": { "type": "boolean", "default": true },
+      "agentConfigPath": {
+        "type": "string",
+        "default": "./agent.config.json",
+        "description": "Path to agent.config.json relative to the governance-auditor directory"
+      },
+      "auditLogPath": {
+        "type": "string",
+        "default": "./audit/audit.log.jsonl",
+        "description": "Path where JSONL audit log will be written"
+      },
+      "sessionId": {
+        "type": "string",
+        "description": "Optional session ID override. Auto-generated if not set."
+      },
+      "strictMode": {
+        "type": "boolean",
+        "default": true,
+        "description": "If true, any pipeline error causes a BLOCK (fail-closed). If false, errors allow through with warning."
+      }
+    }
+  }
+}
